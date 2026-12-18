@@ -1,6 +1,6 @@
 # OPenRTS
 
-## [⬇ Baixar o instalador para Windows (.exe)](https://github.com/victornaoexiste/OPenRTS/releases/download/brasil-alpha1/OpenRA-brasil-alpha1-x64.exe)
+**[⬇ Baixar o instalador para Windows](https://github.com/victornaoexiste/OPenRTS/releases/download/brasil-alpha1/OpenRA-brasil-alpha1-x64.exe)**
 
 **Windows 64 bits · Alpha 1 · Em inglês**
 
