@@ -1,5 +1,11 @@
 # OPenRTS
 
+## [⬇ Baixar o instalador para Windows (.exe)](https://github.com/victornaoexiste/OPenRTS/releases/download/brasil-alpha1/OpenRA-brasil-alpha1-x64.exe)
+
+**Windows 64 bits · Alpha 1 · Em inglês**
+
+Inclui Red Alert, Tiberian Dawn e Dune 2000. [Ver versão portátil e downloads para Linux](#downloads-da-alpha-1-em-inglês)
+
 O OPenRTS é uma versão independente do [OpenRA](https://github.com/OpenRA/OpenRA) voltada para quem joga em português do Brasil. Nosso primeiro objetivo é traduzir os menus, as descrições de unidades e as missões de **Red Alert**, **Tiberian Dawn** e **Dune 2000**, com termos familiares a quem joga estratégia em tempo real no Brasil.
 
 > **Quer jogar em português?** A tradução já está no código da branch principal (`bleed`) e ainda passa por revisão. Para usá-la hoje, siga as [instruções de compilação](#como-jogar-em-português). Os executáveis da Alpha 1 ainda estão em inglês.
