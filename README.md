@@ -1,60 +1,53 @@
-# OpenRA
+# OPenRTS
 
-A Libre/Free Real Time Strategy game engine supporting early Westwood classics.
+O OPenRTS é uma versão independente do [OpenRA](https://github.com/OpenRA/OpenRA) voltada para quem joga em português do Brasil. Nosso primeiro objetivo é traduzir os menus, as descrições de unidades e as missões de **Red Alert**, **Tiberian Dawn** e **Dune 2000**, com termos familiares a quem joga estratégia em tempo real no Brasil.
 
-* Website: [https://www.openra.net](https://www.openra.net)
-* Chat: [#openra on Libera](ircs://irc.libera.chat:6697/openra) ([web](https://web.libera.chat/#openra)) or [Discord](https://discord.openra.net) ![Discord Badge](https://discordapp.com/api/guilds/153649279762694144/widget.png)
-* Repository: [https://github.com/OpenRA/OpenRA](https://github.com/OpenRA/OpenRA) ![Continuous Integration](https://github.com/OpenRA/OpenRA/workflows/Continuous%20Integration/badge.svg)
+> **Quer jogar em português?** A tradução já está no código da branch principal (`bleed`) e ainda passa por revisão. Para usá-la hoje, siga as [instruções de compilação](#como-jogar-em-português). Os executáveis da Alpha 1 ainda estão em inglês.
 
-Please read the [FAQ](https://github.com/OpenRA/OpenRA/wiki/FAQ) in our [Wiki](https://github.com/OpenRA/OpenRA/wiki) and report problems at [https://github.com/OpenRA/OpenRA/issues](https://github.com/OpenRA/OpenRA/issues).
+## Downloads da Alpha 1 em inglês
 
-Join the [Forum](https://forum.openra.net/) for discussion.
+| Sistema | Baixar | Como abrir |
+| --- | --- | --- |
+| Windows x64 | [Instalador dos três jogos (.exe)](https://github.com/victornaoexiste/OPenRTS/releases/download/brasil-alpha1/OpenRA-brasil-alpha1-x64.exe) | Execute o instalador e escolha o jogo no menu Iniciar. |
+| Windows x64 | [Versão portátil dos três jogos (.zip)](https://github.com/victornaoexiste/OPenRTS/releases/download/brasil-alpha1/OpenRA-brasil-alpha1-x64-winportable.zip) | Extraia a pasta inteira e abra `RedAlert.exe`, `TiberianDawn.exe` ou `Dune2000.exe`. |
+| Linux x86-64 | [Red Alert](https://github.com/victornaoexiste/OPenRTS/releases/download/brasil-alpha1/OpenRA-Brasil-Red-Alert-alpha1-x86_64.AppImage) · [Tiberian Dawn](https://github.com/victornaoexiste/OPenRTS/releases/download/brasil-alpha1/OpenRA-Brasil-Tiberian-Dawn-alpha1-x86_64.AppImage) · [Dune 2000](https://github.com/victornaoexiste/OPenRTS/releases/download/brasil-alpha1/OpenRA-Brasil-Dune-2000-alpha1-x86_64.AppImage) | Baixe o AppImage do jogo escolhido. Nas propriedades do arquivo, permita a execução e abra o arquivo. |
 
-## Play
+A Alpha 1 saiu com o nome **OpenRA Brasil**. Os arquivos para Windows não têm assinatura digital. Consulte as [notas da versão e as somas SHA-256](https://github.com/victornaoexiste/OPenRTS/releases/tag/brasil-alpha1).
 
-Distributed mods include a reimagining of
+Na primeira vez que abrir o jogo, escolha **Quick Install** (Instalação rápida) para baixar os arquivos básicos. Para importar músicas e vídeos de uma cópia original compatível, escolha **Advanced Install** (Instalação avançada).
 
-* Command & Conquer: Red Alert
-* Command & Conquer: Tiberian Dawn
-* Dune 2000
+## Como jogar em português
 
-EA has not endorsed and does not support this product.
+1. Instale o [SDK do .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0). No Linux, instale também o `make`.
+2. [Baixe o código com a tradução (.zip)](https://github.com/victornaoexiste/OPenRTS/archive/refs/heads/bleed.zip) e extraia o conteúdo.
+3. Abra um terminal na pasta que contém o arquivo `OpenRA.slnx` e execute os comandos do seu sistema.
 
-Check our [Playing the Game](https://github.com/OpenRA/OpenRA/wiki/Playing-the-game) Guide to win multiplayer matches.
+**Windows — PowerShell**
 
-## Contribute
+```powershell
+dotnet build
+.\launch-game.cmd Game.Mod=ra
+```
 
-* Please read [INSTALL.md](https://github.com/OpenRA/OpenRA/blob/bleed/INSTALL.md) and [Compiling](https://github.com/OpenRA/OpenRA/wiki/Compiling) on how to set up an OpenRA development environment.
-* See [Hacking](https://github.com/OpenRA/OpenRA/wiki/Hacking) for a (now very outdated) overview of the engine.
-* Read and follow our [Code of Conduct](https://github.com/OpenRA/OpenRA/blob/bleed/CODE_OF_CONDUCT.md).
-* To get your patches merged, please adhere to the [Contributing](https://github.com/OpenRA/OpenRA/blob/bleed/CONTRIBUTING.md) guidelines.
+**Linux — Terminal**
 
-## Mapping
+```bash
+make
+./launch-game.sh Game.Mod=ra
+```
 
-* We offer a [Mapping](https://github.com/OpenRA/OpenRA/wiki/Mapping) Tutorial as you can change gameplay drastically with custom rules.
-* For scripted mission have a look at the [Lua API](https://docs.openra.net/en/release/lua/).
-* If you want to share your maps with the community, upload them at the [OpenRA Resource Center](https://resource.openra.net).
+Esses comandos abrem o Red Alert. Para jogar Tiberian Dawn, troque `Game.Mod=ra` por `Game.Mod=cnc`. Para Dune 2000, use `Game.Mod=d2k`. Veja também os [requisitos de compilação em inglês](INSTALL.md).
 
-## Modding
+## Como ajudar na tradução
 
-* Download a copy of the [OpenRA Mod SDK](https://github.com/OpenRA/OpenRAModSDK) to start your own mod.
-* Check the [Modding Guide](https://github.com/OpenRA/OpenRA/wiki/Modding-Guide) to create your own classic RTS.
-* There exists an auto-generated [Trait documentation](https://docs.openra.net/en/latest/release/traits/) to get started with yaml files.
-* Some hints on how to create new OpenRA compatible [Pixelart](https://github.com/OpenRA/OpenRA/wiki/Pixelart).
-* Upload total conversions at [our Mod DB profile](https://www.moddb.com/games/openra/mods).
+A primeira tradução usou ferramentas automáticas e teve revisão parcial. Se encontrar uma frase confusa, um nome de unidade incorreto ou um texto que não cabe na tela, indique o jogo, a tela ou missão, o texto atual e sua sugestão em português brasileiro.
 
-## Support
+Os textos ficam em arquivos Fluent (`.ftl`). Comece pela [interface compartilhada](mods/common/fluent) ou pelos textos de [Red Alert](mods/ra/fluent), [Tiberian Dawn](mods/cnc/fluent) e [Dune 2000](mods/d2k/fluent). Ao editar, preserve os identificadores e as variáveis como `{ $player }`.
 
-* Sponsor a [mirror server](https://github.com/OpenRA/OpenRAWebsiteV3/tree/master/packages) if you have some bandwidth to spare.
-* You can immediately set up a [Dedicated](https://github.com/OpenRA/OpenRA/wiki/Dedicated-Server) Game Server.
+Ao abrir um pedido de alteração (*pull request*), confira se o destino é **`victornaoexiste/OPenRTS`**, branch **`bleed`**.
 
-## License
-Copyright (c) OpenRA Developers and Contributors
-This file is part of OpenRA, which is free software. It is made
-available to you under the terms of the GNU General Public License
-as published by the Free Software Foundation, either version 3 of
-the License, or (at your option) any later version. For more
-information, see [COPYING](https://github.com/OpenRA/OpenRA/blob/bleed/COPYING).
+## Créditos e licença
 
-# Sponsors
-Free code signing on Windows provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+O OPenRTS deriva do trabalho dos [desenvolvedores e colaboradores do OpenRA](AUTHORS). A Electronic Arts não endossa este projeto nem oferece suporte a ele.
+
+Copyright © OpenRA Developers and Contributors. O código é distribuído sob a [GNU GPL versão 3 ou posterior](COPYING).
